@@ -26,7 +26,7 @@ geographiclib==2.1
     # via geopy
 geopy==2.5.0
     # via raspiaprs
-gpsdclient==1.3.2
+gpsdclient==1.4.0
     # via raspiaprs
 h11==0.16.0
     # via httpcore
@@ -34,7 +34,7 @@ httpcore==1.0.9
     # via
     #   httpx
     #   python-telegram-bot
-httpx==0.28.1
+httpx==0.29.0
     # via python-telegram-bot
 humanize==4.17.0
     # via raspiaprs
