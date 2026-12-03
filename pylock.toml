@@ -259,10 +259,10 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/66/e5/de8b557b279e31c
 
 [[packages]]
 name = "gpsdclient"
-version = "1.3.2"
+version = "1.4.0"
 index = "https://pypi.org/simple"
-sdist = { url = "https://files.pythonhosted.org/packages/0a/85/9bfbc7ea5dd5c61f43ad048efe10d0a5a2d8ffd82143329fa380771221b8/gpsdclient-1.3.2.tar.gz", upload-time = 2023-01-09T11:29:17Z, size = 7619, hashes = { sha256 = "70a496550a9747dff5e0e50b3c95a6e1dcab9d842860997e95120767e2060a7a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/76/e9/f8a624fbbe177da2274e8d37d08fabde8269e8fead25b22deda94c3caf88/gpsdclient-1.3.2-py3-none-any.whl", upload-time = 2023-01-09T11:29:16Z, size = 7934, hashes = { sha256 = "35a7f781ae69a04f2d80278a6ae94564e524efaf061646c0a9bbb6ba4ffbcac8" } }]
+sdist = { url = "https://files.pythonhosted.org/packages/f6/5e/068d36b6e88e71efcb9c515a268342277a9fcd4960df593685820ae40436/gpsdclient-1.4.0.tar.gz", upload-time = 2026-11-27T13:21:53Z, size = 6316, hashes = { sha256 = "a449814519b171cd1a612ff46adb89151be216df00e4056c75fb5f274de99a1f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/4a/6f/e009ab6f078b13ea2a5cf11c8d0af1cc62a8ced257630e55d478d050802e/gpsdclient-1.4.0-py3-none-any.whl", upload-time = 2026-11-27T13:21:52Z, size = 7464, hashes = { sha256 = "188f0d750891e7f3dca5d2d13aaa692ba34e00e21056924991109792d8308687" } }]
 
 [[packages]]
 name = "h11"
