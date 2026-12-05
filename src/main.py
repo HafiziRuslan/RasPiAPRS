@@ -1424,22 +1424,25 @@ class SystemStats:
 		if conf.get('FM:Enable') == '1':
 			fm_ct = conf.get('FM:CTCSSFrequency', 0)
 			mmode_parts.append(f'NFM_CT{fm_ct}Hz')
-		if conf.get('DMR:Enable') == '1' and conf.get('DMR:SelfOnly') == '0':
+		if conf.get('DMR:Enable') == '1' and conf.get('DMR:SelfOnly', conf.get('SelfOnly' ,0)) == '0':
 			cc = f'C{conf.get("DMR:ColorCode")}'
 			s1 = 'T1' if conf.get('Slot1') == '1' else ''
 			s2 = 'T2' if conf.get('Slot2') == '1' else ''
 			mmode_parts.append(f'DMR_{cc}{s1}{s2}')
-		if conf.get('NXDN:Enable') == '1' and conf.get('NXDN:SelfOnly') == '0':
-			nx_ran = conf.get('NXDN:RAN')
-			mmode_parts.append(f'NXDN_{nx_ran}')
-		if conf.get('P25:Enable') == '1' and conf.get('P25:SelfOnly') == '0':
-			p25_nac = conf.get('P25:NAC')
-			mmode_parts.append(f'P25_{p25_nac}')
-		if conf.get('System\sFusion:Enable') == '1' and conf.get('System\sFusion:SelfOnly') == '0':
-			mmode_parts.append('C4FM_PUB')
-		if conf.get('D-Star:Enable') == '1' and conf.get('D-Star:SelfOnly') == '0':
+		if conf.get('D-Star:Enable') == '1' and conf.get('D-Star:SelfOnly', conf.get('SelfOnly' ,0)) == '0':
 			ds_module = conf.get('D-Star:Module')
 			mmode_parts.append(f'D*_{ds_module}')
+		if conf.get('NXDN:Enable') == '1' and conf.get('NXDN:SelfOnly', conf.get('SelfOnly' ,0)) == '0':
+			nx_ran = conf.get('NXDN:RAN')
+			mmode_parts.append(f'NXDN_{nx_ran}')
+		if conf.get('P25:Enable') == '1' and conf.get('P25:SelfOnly', conf.get('SelfOnly' ,0)) == '0':
+			p25_nac = conf.get('P25:NAC')
+			mmode_parts.append(f'P25_{p25_nac}')
+		if conf.get('M17:Enable') == '1' and conf.get('M17:SelfOnly', conf.get('SelfOnly' ,0)) == '0':
+			m17_can = conf.get('M17:CAN')
+			mmode_parts.append(f'M17_{m17_can}')
+		if conf.get('System Fusion:Enable') == '1' and conf.get('System Fusion:SelfOnly', conf.get('SelfOnly' ,0)) == '0':
+			mmode_parts.append('C4FM_PUB')
 		if conf.get('POCSAG:Enable') == '1':
 			po_freq = int(conf.get('POCSAG:Frequency', 0))
 			po_tx = humanize.metric(po_freq, 'Hz', precision=len(str(po_freq).rstrip('0')) or 1)
