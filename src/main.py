@@ -78,8 +78,8 @@ class Config:
 	symbol: str = 'n'
 	symbol_table: str = '/'
 	symbol_overlay: str | None = None
-	aprsis_server: str = 'rotate.aprs2.net,rotate.aprs.net'
-	aprsis_servers: list[str] = field(default_factory=lambda: ['rotate.aprs2.net', 'rotate.aprs.net'])
+	aprsis_server: str = 'svx-mys.ddnsfree.com,rotate.aprs2.net,rotate.aprs.net'
+	aprsis_servers: list[str] = field(default_factory=lambda: ['svx-mys.ddnsfree.com', 'rotate.aprs2.net', 'rotate.aprs.net'])
 	aprsis_port: int = 14580
 	aprsis_filter: str | None = None
 	phg_power: float | None = 0.1
