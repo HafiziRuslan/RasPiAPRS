@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-05T17:20:43+08:00)
+## [beta17] - (2026-12-05T17:27:52+08:00)
 
-- 15 commit(s) contributed to the release.
+- 16 commit(s) contributed to the release.
 - 19 day(s) passed between releases.
 
 ### 🚀 Features in beta17
@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes in beta17
 
+- [620f372](https://github.com/HafiziRuslan/RasPiAPRS/commit/620f372b70e3ee439199983eda46b8e9f4896be5) fix(config): adjust selfonly default values *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T17:27:52+08:00*
 - [18f1125](https://github.com/HafiziRuslan/RasPiAPRS/commit/18f11256702bfa41446dc338fc3accfd881599cc) refactor(config): rename config keys and simplify mode parsing *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-26T00:06:32+08:00*
 - [89b5d26](https://github.com/HafiziRuslan/RasPiAPRS/commit/89b5d2675b4771d0b864d131d62f0605516be134) refactor(config): simplify config keys and mode logic *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T23:46:31+08:00*
 - [35a4048](https://github.com/HafiziRuslan/RasPiAPRS/commit/35a4048fad1ee80efcfd0da4a7ea4c53f09b1fcf) fix(config): quote system fusion and dmr network config keys *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T22:48:36+08:00*
@@ -1702,4 +1703,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-05T17:21:52.203369574+08:00
+generated using git-cliff on 2026-12-05T17:28:59.414598889+08:00
