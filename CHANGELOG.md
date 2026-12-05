@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-05T16:07:19+08:00)
+## [beta17] - (2026-12-05T17:20:43+08:00)
 
-- 14 commit(s) contributed to the release.
+- 15 commit(s) contributed to the release.
 - 19 day(s) passed between releases.
 
 ### 🚀 Features in beta17
@@ -22,6 +22,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🚜 Refactor in beta17
 
+- [dcdf640](https://github.com/HafiziRuslan/RasPiAPRS/commit/dcdf640902f37257a7b9b8b43d54a8c88f650272) refactor(config): add case-insensitive dict for config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T17:20:43+08:00*
 - [5a1320e](https://github.com/HafiziRuslan/RasPiAPRS/commit/5a1320ea3d2607f6ba3c15df03662f311bf2d1c0) refactor(main): clean up whitespace and simplify function calls *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T16:01:38+08:00*
 - [de26539](https://github.com/HafiziRuslan/RasPiAPRS/commit/de26539972fcbd3c1de7af4437097bc46bb1721a) refactor(core): reorganize aprsthursday aprmysunday config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-17T11:33:29+08:00*
 
@@ -1701,4 +1702,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-05T16:08:54.320552129+08:00
+generated using git-cliff on 2026-12-05T17:21:52.203369574+08:00
