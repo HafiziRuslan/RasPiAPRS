@@ -2,13 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-04T05:33:37+08:00)
+## [beta17] - (2026-12-05T16:07:19+08:00)
 
-- 10 commit(s) contributed to the release.
-- 17 day(s) passed between releases.
+- 14 commit(s) contributed to the release.
+- 19 day(s) passed between releases.
 
 ### 🚀 Features in beta17
 
+- [7092436](https://github.com/HafiziRuslan/RasPiAPRS/commit/70924369ad2a71bfe596560ac75678bdaf27246f) feat(main): add support for D-Star and M17 protocols *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T15:59:47+08:00*
 - [c3e183a](https://github.com/HafiziRuslan/RasPiAPRS/commit/c3e183ad457c3d2d9cad57a0b36496c1d2a7799a) feat(mmdvm): add private/public mode support for digital modes *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T21:23:21+08:00*
 
 ### 🐛 Bug Fixes in beta17
@@ -21,10 +22,13 @@ All notable changes to this project will be documented in this file.
 
 ### 🚜 Refactor in beta17
 
+- [5a1320e](https://github.com/HafiziRuslan/RasPiAPRS/commit/5a1320ea3d2607f6ba3c15df03662f311bf2d1c0) refactor(main): clean up whitespace and simplify function calls *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T16:01:38+08:00*
 - [de26539](https://github.com/HafiziRuslan/RasPiAPRS/commit/de26539972fcbd3c1de7af4437097bc46bb1721a) refactor(core): reorganize aprsthursday aprmysunday config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-17T11:33:29+08:00*
 
 ### ⚙️ Miscellaneous Tasks in beta17
 
+- [53a7443](https://github.com/HafiziRuslan/RasPiAPRS/commit/53a74434bf4404c1fcf0e9bbfff4b4ebc378acff) chore(deps): update idna dependency to 3.21 *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T16:07:19+08:00*
+- [cee1a07](https://github.com/HafiziRuslan/RasPiAPRS/commit/cee1a07f57b8cb6716205d0b4dae484e57c1ddb9) chore(config): add SVX server to env and config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T15:41:13+08:00*
 - [42983ce](https://github.com/HafiziRuslan/RasPiAPRS/commit/42983ce4271b1f3f97b4bdee0747d3eb37313327) chore(deps): upgrade gpsdclient to 1.4.0 *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-04T05:33:37+08:00*
 - [d834196](https://github.com/HafiziRuslan/RasPiAPRS/commit/d834196a8c56cd73d5d4efd5046d6fa7773d3d56) chore(dependabot): disable pip dependency updates *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-04T05:29:40+08:00*
 - [3fac30d](https://github.com/HafiziRuslan/RasPiAPRS/commit/3fac30dbce52cb547aa8cbde3f9977f25dc1a40d) chore(deps): bump certifi to 2026.11.20 *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T21:03:21+08:00*
@@ -1697,4 +1701,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-04T05:35:10.833028875+08:00
+generated using git-cliff on 2026-12-05T16:08:54.320552129+08:00
