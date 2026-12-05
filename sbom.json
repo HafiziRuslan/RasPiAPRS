@@ -2,9 +2,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "version": 1,
-  "serialNumber": "urn:uuid:d062498f-5ffb-40c6-96c4-487ccb314480",
+  "serialNumber": "urn:uuid:d6469213-c078-4bb2-8b11-1536480f541c",
   "metadata": {
-    "timestamp": "2026-12-03T21:32:23.629045100Z",
+    "timestamp": "2026-12-05T08:03:01.240893100Z",
     "tools": [
       {
         "vendor": "Astral Software Inc.",
@@ -147,10 +147,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "idna-19@3.20",
+      "bom-ref": "idna-19@3.21",
       "name": "idna",
-      "version": "3.20",
-      "purl": "pkg:pypi/idna@3.20"
+      "version": "3.21",
+      "purl": "pkg:pypi/idna@3.21"
     },
     {
       "type": "library",
@@ -254,7 +254,7 @@
     {
       "ref": "anyio-5@4.16.0",
       "dependsOn": [
-        "idna-19@3.20",
+        "idna-19@3.21",
         "typing-extensions-27@4.16.0"
       ]
     },
@@ -307,14 +307,14 @@
         "anyio-5@4.16.0",
         "certifi-9@2026.11.20",
         "httpcore-16@1.0.9",
-        "idna-19@3.20"
+        "idna-19@3.21"
       ]
     },
     {
       "ref": "humanize-18@4.17.0"
     },
     {
-      "ref": "idna-19@3.20"
+      "ref": "idna-19@3.21"
     },
     {
       "ref": "multidict-20@7.2.1"
@@ -371,7 +371,7 @@
     {
       "ref": "yarl-29@1.25.1",
       "dependsOn": [
-        "idna-19@3.20",
+        "idna-19@3.21",
         "multidict-20@7.2.1",
         "propcache-22@0.5.4"
       ]
