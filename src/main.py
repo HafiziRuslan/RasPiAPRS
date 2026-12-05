@@ -1442,8 +1442,8 @@ class SystemStats:
 			logging.debug('Could not read MMDVMHost file %s: %s', self.cfg.mmdvmhost_file, e)
 			return {'info': '', 'phg': phg_str}
 		try:
-			rx_f = int(conf.get('RXFrequency', 0))
-			tx_f = int(conf.get('TXFrequency', 0))
+			rx_f = int(conf.get('INFO:RXFrequency', 0))
+			tx_f = int(conf.get('INFO:TXFrequency', 0))
 			tx_str = humanize.metric(tx_f, 'Hz', precision=len(str(tx_f).rstrip('0')) or 1)
 			offset = rx_f - tx_f
 			shift = f'({"+" if offset > 0 else ""}{humanize.metric(offset, "Hz", precision=2)})' if offset != 0 else None
@@ -1453,24 +1453,24 @@ class SystemStats:
 		if conf.get('FM:Enable') == '1':
 			fm_ct = conf.get('FM:CTCSSFrequency', 0)
 			mmode_parts.append(f'NFM_CT{fm_ct}Hz')
-		if conf.get('DMR:Enable') == '1' and conf.get('DMR:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('DMR:Enable') == '1' and conf.get('DMR:SelfOnly') == '0':
 			cc = f'C{conf.get("DMR:ColorCode")}'
 			s1 = 'T1' if conf.get('Slot1') == '1' else ''
 			s2 = 'T2' if conf.get('Slot2') == '1' else ''
 			mmode_parts.append(f'DMR_{cc}{s1}{s2}')
-		if conf.get('D-STAR:Enable') == '1' and conf.get('D-STAR:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('D-STAR:Enable') == '1' and conf.get('D-STAR:SelfOnly') == '0':
 			ds_module = conf.get('D-STAR:Module')
 			mmode_parts.append(f'D*_{ds_module}')
-		if conf.get('NXDN:Enable') == '1' and conf.get('NXDN:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('NXDN:Enable') == '1' and conf.get('NXDN:SelfOnly') == '0':
 			nx_ran = conf.get('NXDN:RAN')
 			mmode_parts.append(f'NXDN_{nx_ran}')
-		if conf.get('P25:Enable') == '1' and conf.get('P25:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('P25:Enable') == '1' and conf.get('P25:SelfOnly') == '0':
 			p25_nac = conf.get('P25:NAC')
 			mmode_parts.append(f'P25_{p25_nac}')
-		if conf.get('M17:Enable') == '1' and conf.get('M17:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('M17:Enable') == '1' and conf.get('M17:SelfOnly') == '0':
 			m17_can = conf.get('M17:CAN')
 			mmode_parts.append(f'M17_{m17_can}')
-		if conf.get('SYSTEMFUSION:Enable') == '1' and conf.get('SYSTEMFUSION:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('SYSTEMFUSION:Enable') == '1' and conf.get('SYSTEMFUSION:SelfOnly') == '0':
 			mmode_parts.append('C4FM_PUB')
 		if conf.get('POCSAG:Enable') == '1':
 			po_freq = int(conf.get('POCSAG:Frequency', 0))
@@ -1479,7 +1479,7 @@ class SystemStats:
 		mmode = ', '.join(filter(None, mmode_parts))
 		info_str = ' '.join(filter(None, [tx_str, shift, mmode]))
 		if not phg_str:
-			phg_str = self._calc_phg(conf.get('Power', 0), conf.get('Height', 0), conf.get('Gain', 3), conf.get('Direction', 0))
+			phg_str = self._calc_phg(conf.get('INFO:Power', 0), conf.get('INFO:Height', 0), conf.get('INFO:Gain', 3), conf.get('INFO:Direction', 0))
 		return {'info': info_str, 'phg': phg_str}
 
 
