@@ -1470,7 +1470,7 @@ class SystemStats:
 		if conf.get('M17:Enable') == '1' and conf.get('M17:SelfOnly', conf.get('SelfOnly', 1)) == '0':
 			m17_can = conf.get('M17:CAN')
 			mmode_parts.append(f'M17_{m17_can}')
-		if conf.get('SystemFusion:Enable') == '1' and conf.get('SystemFusion:SelfOnly', conf.get('SelfOnly', 1)) == '0':
+		if conf.get('SYSTEMFUSION:Enable') == '1' and conf.get('SYSTEMFUSION:SelfOnly', conf.get('SelfOnly', 1)) == '0':
 			mmode_parts.append('C4FM_PUB')
 		if conf.get('POCSAG:Enable') == '1':
 			po_freq = int(conf.get('POCSAG:Frequency', 0))
