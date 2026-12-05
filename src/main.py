@@ -561,6 +561,7 @@ class PersistentCounter:
 		self._load()
 
 	def _load(self):
+		"""Load the counter value from the file."""
 		try:
 			with open(self.file_path) as fds:
 				self._count = int(fds.readline())
@@ -570,6 +571,7 @@ class PersistentCounter:
 			self._count = 0
 
 	def _save(self):
+		"""Save the counter value to the file."""
 		try:
 			with open(self.file_path, 'w') as fds:
 				fds.write(f'{self._count:d}')
@@ -596,6 +598,7 @@ class PersistentDict(UserDict):
 		super().__init__(self._load())
 
 	def _load(self):
+		"""Load the dictionary data from the file."""
 		if not os.path.exists(self.file_path):
 			return {}
 		if self._is_pickle:
@@ -618,6 +621,7 @@ class PersistentDict(UserDict):
 		return {}
 
 	def _save(self):
+		"""Save the dictionary data to the file."""
 		if self._is_pickle:
 			try:
 				with open(self.file_path, 'wb') as f:
@@ -638,6 +642,31 @@ class PersistentDict(UserDict):
 	def flush(self):
 		"""Force save to disk."""
 		self._save()
+
+
+class CaseInsensitiveDict(dict):
+	"""Class to preserve the original case of keys while maintaining case-insensitivity and remove spaces."""
+
+	def __init__(self, *args, **kwargs):
+		self._store = {}
+		super().__init__(*args, **kwargs)
+		self.update(*args, **kwargs)
+
+	def __setitem__(self, key, value):
+		lower_key = key.lower().replace(' ', '')
+		self._store[lower_key] = key
+		super().__setitem__(lower_key, value)
+
+	def __getitem__(self, key):
+		return super().__getitem__(key.lower().replace(' ', ''))
+
+	def __delitem__(self, key):
+		lower_key = key.lower().replace(' ', '')
+		del self._store[lower_key]
+		super().__delitem__(lower_key)
+
+	def items(self):
+		return [(self._store[key], value) for key, value in super().items()]
 
 
 class Sequence(PersistentCounter):
@@ -1408,7 +1437,7 @@ class SystemStats:
 						conf[f'{section}:{key}'] = val
 						if key not in conf:
 							conf[key] = val
-			self._mmdvmhost_raw_config = conf
+			self._mmdvmhost_raw_config = CaseInsensitiveDict(conf)
 		except OSError as e:
 			logging.debug('Could not read MMDVMHost file %s: %s', self.cfg.mmdvmhost_file, e)
 			return {'info': '', 'phg': phg_str}
@@ -1429,8 +1458,8 @@ class SystemStats:
 			s1 = 'T1' if conf.get('Slot1') == '1' else ''
 			s2 = 'T2' if conf.get('Slot2') == '1' else ''
 			mmode_parts.append(f'DMR_{cc}{s1}{s2}')
-		if conf.get('D-Star:Enable') == '1' and conf.get('D-Star:SelfOnly', conf.get('SelfOnly', 0)) == '0':
-			ds_module = conf.get('D-Star:Module')
+		if conf.get('D-STAR:Enable') == '1' and conf.get('D-STAR:SelfOnly', conf.get('SelfOnly', 0)) == '0':
+			ds_module = conf.get('D-STAR:Module')
 			mmode_parts.append(f'D*_{ds_module}')
 		if conf.get('NXDN:Enable') == '1' and conf.get('NXDN:SelfOnly', conf.get('SelfOnly', 0)) == '0':
 			nx_ran = conf.get('NXDN:RAN')
@@ -1441,7 +1470,7 @@ class SystemStats:
 		if conf.get('M17:Enable') == '1' and conf.get('M17:SelfOnly', conf.get('SelfOnly', 0)) == '0':
 			m17_can = conf.get('M17:CAN')
 			mmode_parts.append(f'M17_{m17_can}')
-		if conf.get('System Fusion:Enable') == '1' and conf.get('System Fusion:SelfOnly', conf.get('SelfOnly', 0)) == '0':
+		if conf.get('SystemFusion:Enable') == '1' and conf.get('SystemFusion:SelfOnly', conf.get('SelfOnly', 0)) == '0':
 			mmode_parts.append('C4FM_PUB')
 		if conf.get('POCSAG:Enable') == '1':
 			po_freq = int(conf.get('POCSAG:Frequency', 0))
