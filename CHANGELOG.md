@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-06T22:58:20+08:00)
+## [beta17] - (2026-12-06T23:09:08+08:00)
 
-- 20 commit(s) contributed to the release.
+- 21 commit(s) contributed to the release.
 - 20 day(s) passed between releases.
 
 ### 🚀 Features in beta17
@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes in beta17
 
+- [752cc39](https://github.com/HafiziRuslan/RasPiAPRS/commit/752cc392ca98e71b70d02e57702716a6e8a04c3c) fix(symbols): correct symbol description order *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-06T23:09:08+08:00*
 - [a5ce2eb](https://github.com/HafiziRuslan/RasPiAPRS/commit/a5ce2eb364d17260ce66563d1827fcbc2305f9ba) fix(position): simplify symbol lookup logic in position reporting *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-06T22:58:20+08:00*
 - [f478cf9](https://github.com/HafiziRuslan/RasPiAPRS/commit/f478cf9a0903a7ebd7a004614c14140a48c25a85) fix(main): remove spaces from section names in mmdvm parsing *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-06T19:52:23+08:00*
 - [a46176b](https://github.com/HafiziRuslan/RasPiAPRS/commit/a46176bd5a2257c5fa2700e4319304b094d5e613) refactor(config): standardize config keys *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T19:39:33+08:00*
@@ -1707,4 +1708,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-06T22:59:45.282746144+08:00
+generated using git-cliff on 2026-12-06T23:10:30.660561416+08:00
