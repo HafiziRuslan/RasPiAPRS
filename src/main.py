@@ -2174,7 +2174,6 @@ class APRSSender:
 				f'\n\tHeading: {int(cur_cse)}°'
 				f'\n\tSpeed: {humanize.metric(float(spdkmh), "km/h", precision=1)} | {humanize.metric(float(spdknt), "kn", precision=1)} | {humanize.metric(cur_spd, "m/s")}'
 			)
-		# lookup_table = symbt if symbt in ['/', '\\'] else '\\'
 		sym_desc = symbols.get_desc(symbt, symb)
 		payload = f'{self.cfg.from_call}>{self.cfg.to_call}:/{timestamp}{latstr}{symbt}{lonstr}{symb}{extstr}{altstr}{comment}'
 		tg_pos = (
