@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-06T19:52:23+08:00)
+## [beta17] - (2026-12-06T22:58:20+08:00)
 
-- 19 commit(s) contributed to the release.
+- 20 commit(s) contributed to the release.
 - 20 day(s) passed between releases.
 
 ### 🚀 Features in beta17
@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes in beta17
 
+- [a5ce2eb](https://github.com/HafiziRuslan/RasPiAPRS/commit/a5ce2eb364d17260ce66563d1827fcbc2305f9ba) fix(position): simplify symbol lookup logic in position reporting *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-06T22:58:20+08:00*
 - [f478cf9](https://github.com/HafiziRuslan/RasPiAPRS/commit/f478cf9a0903a7ebd7a004614c14140a48c25a85) fix(main): remove spaces from section names in mmdvm parsing *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-06T19:52:23+08:00*
 - [a46176b](https://github.com/HafiziRuslan/RasPiAPRS/commit/a46176bd5a2257c5fa2700e4319304b094d5e613) refactor(config): standardize config keys *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T19:39:33+08:00*
 - [14d47a8](https://github.com/HafiziRuslan/RasPiAPRS/commit/14d47a8862b4781510f48b4c1e39b92ea59acadf) fix(config): correct SystemFusion key case *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T19:33:40+08:00*
@@ -1706,4 +1707,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-06T19:53:35.813596348+08:00
+generated using git-cliff on 2026-12-06T22:59:45.282746144+08:00
