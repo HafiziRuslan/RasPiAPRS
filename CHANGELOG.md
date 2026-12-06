@@ -2,10 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-05T19:39:33+08:00)
+## [beta17] - (2026-12-06T19:52:23+08:00)
 
-- 18 commit(s) contributed to the release.
-- 19 day(s) passed between releases.
+- 19 commit(s) contributed to the release.
+- 20 day(s) passed between releases.
 
 ### 🚀 Features in beta17
 
@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes in beta17
 
+- [f478cf9](https://github.com/HafiziRuslan/RasPiAPRS/commit/f478cf9a0903a7ebd7a004614c14140a48c25a85) fix(main): remove spaces from section names in mmdvm parsing *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-06T19:52:23+08:00*
 - [a46176b](https://github.com/HafiziRuslan/RasPiAPRS/commit/a46176bd5a2257c5fa2700e4319304b094d5e613) refactor(config): standardize config keys *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T19:39:33+08:00*
 - [14d47a8](https://github.com/HafiziRuslan/RasPiAPRS/commit/14d47a8862b4781510f48b4c1e39b92ea59acadf) fix(config): correct SystemFusion key case *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T19:33:40+08:00*
 - [620f372](https://github.com/HafiziRuslan/RasPiAPRS/commit/620f372b70e3ee439199983eda46b8e9f4896be5) fix(config): adjust selfonly default values *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T17:27:52+08:00*
@@ -1705,4 +1706,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-05T19:40:49.625017120+08:00
+generated using git-cliff on 2026-12-06T19:53:35.813596348+08:00
