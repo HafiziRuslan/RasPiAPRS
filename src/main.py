@@ -1429,7 +1429,7 @@ class SystemStats:
 					if not line or line.startswith(('#', ';', '!')):
 						continue
 					if line.startswith('[') and ']' in line:
-						section = line[1 : line.find(']')].strip().upper()
+						section = line[1 : line.find(']')].strip().upper().replace(' ', '')
 					elif '=' in line:
 						parts = line.split('=', 1)
 						key = parts[0].strip()
