@@ -359,7 +359,7 @@ def get_desc(table, symbol):
 	"""Get the description of an APRS symbol."""
 	if table not in ['/', '\\'] and symbol in OVERLAYS:
 		base_desc = SYMBOLS.get(f'\\{symbol}', 'Unknown')
-		overlay_desc = OVERLAYS[symbol].get(table, f'Overlay {table}')
+		overlay_desc = OVERLAYS[symbol].get(table, f'over {table}')
 		return ' '.join(filter(None, [base_desc, overlay_desc]))
 	key = f'{table}{symbol}'
 	return SYMBOLS.get(key, 'Unknown')
