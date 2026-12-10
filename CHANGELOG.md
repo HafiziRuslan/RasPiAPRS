@@ -2,13 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-06T23:09:08+08:00)
+## [beta17] - (2026-12-10T21:16:41+08:00)
 
-- 21 commit(s) contributed to the release.
-- 20 day(s) passed between releases.
+- 23 commit(s) contributed to the release.
+- 24 day(s) passed between releases.
 
 ### 🚀 Features in beta17
 
+- [92d152c](https://github.com/HafiziRuslan/RasPiAPRS/commit/92d152cee9cc3b4a3a07afd813b290238570fbb6) refactor(notifications): replace Telegram/WhatsApp/Signal loggers with Apprise *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T21:16:41+08:00*
 - [7092436](https://github.com/HafiziRuslan/RasPiAPRS/commit/70924369ad2a71bfe596560ac75678bdaf27246f) feat(main): add support for D-Star and M17 protocols *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T15:59:47+08:00*
 - [c3e183a](https://github.com/HafiziRuslan/RasPiAPRS/commit/c3e183ad457c3d2d9cad57a0b36496c1d2a7799a) feat(mmdvm): add private/public mode support for digital modes *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T21:23:21+08:00*
 
@@ -28,6 +29,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🚜 Refactor in beta17
 
+- [ed13678](https://github.com/HafiziRuslan/RasPiAPRS/commit/ed13678447d7de47ecab30e6b2489f837d284878) refactor(notification): add Apprise dependency *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T20:46:14+08:00*
 - [dcdf640](https://github.com/HafiziRuslan/RasPiAPRS/commit/dcdf640902f37257a7b9b8b43d54a8c88f650272) refactor(config): add case-insensitive dict for config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T17:20:43+08:00*
 - [5a1320e](https://github.com/HafiziRuslan/RasPiAPRS/commit/5a1320ea3d2607f6ba3c15df03662f311bf2d1c0) refactor(main): clean up whitespace and simplify function calls *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T16:01:38+08:00*
 - [de26539](https://github.com/HafiziRuslan/RasPiAPRS/commit/de26539972fcbd3c1de7af4437097bc46bb1721a) refactor(core): reorganize aprsthursday aprmysunday config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-17T11:33:29+08:00*
@@ -1708,4 +1710,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-06T23:10:30.660561416+08:00
+generated using git-cliff on 2026-12-10T21:18:07.277845333+08:00
