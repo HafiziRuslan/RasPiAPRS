@@ -2144,7 +2144,6 @@ async def initialize_session(cfg):
 	timer = Timer(cfg.tmp_dir)
 	sb = SmartBeaconing(cfg)
 	scheduled_msg_handler = ScheduledMessageHandler(cfg, gps_handler)
-	await aprs_sender.send_header()
 	return aprs_sender, timer, sb, sys_stats, scheduled_msg_handler, gps_handler
 
 
@@ -2251,6 +2250,7 @@ async def main():
 			reloadText = f'🔄 {appName} Reloaded'
 			stopText = f'🛑 {appName} Stopped'
 			await aprs_sender.notif.log(startText)
+			await aprs_sender.send_header()
 			try:
 				await process_loop(cfg, aprs_sender, timer, sb, sys_stats, reload_event, scheduled_msg_handler, gps_handler, gps_data)
 			finally:
