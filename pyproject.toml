@@ -32,6 +32,7 @@ urls.issuetracker = 'https://github.com/HafiziRuslan/RasPiAPRS/issues'
 requires-python = '>= 3.13'
 dependencies = [
   'aiohttp',
+  'apprise',
   'aprslib',
   'callsign-regex',
   'geopy',
@@ -40,7 +41,6 @@ dependencies = [
   'psutil',
   'python-dateutil',
   'python-dotenv',
-  'python-telegram-bot',
 ]
 
 [tool.uv.sources]

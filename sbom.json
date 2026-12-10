@@ -2,14 +2,14 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "version": 1,
-  "serialNumber": "urn:uuid:d6469213-c078-4bb2-8b11-1536480f541c",
+  "serialNumber": "urn:uuid:34b6a933-1de5-4004-a8bc-6c0f14db1545",
   "metadata": {
-    "timestamp": "2026-12-05T08:03:01.240893100Z",
+    "timestamp": "2026-12-10T03:24:34.797005100Z",
     "tools": [
       {
         "vendor": "Astral Software Inc.",
         "name": "uv",
-        "version": "0.13.12"
+        "version": "0.13.13"
       }
     ],
     "component": {
@@ -49,10 +49,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "anyio-5@4.16.0",
-      "name": "anyio",
-      "version": "4.16.0",
-      "purl": "pkg:pypi/anyio@4.16.0"
+      "bom-ref": "apprise-5@2.4.0",
+      "name": "apprise",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/apprise@2.4.0"
     },
     {
       "type": "library",
@@ -84,73 +84,73 @@
     },
     {
       "type": "library",
-      "bom-ref": "et-xmlfile-10@2.0.0",
+      "bom-ref": "charset-normalizer-10@3.5.3",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3"
+    },
+    {
+      "type": "library",
+      "bom-ref": "click-11@8.5.1",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "et-xmlfile-12@2.0.0",
       "name": "et-xmlfile",
       "version": "2.0.0",
       "purl": "pkg:pypi/et-xmlfile@2.0.0"
     },
     {
       "type": "library",
-      "bom-ref": "frozenlist-11@1.8.0",
+      "bom-ref": "frozenlist-13@1.8.0",
       "name": "frozenlist",
       "version": "1.8.0",
       "purl": "pkg:pypi/frozenlist@1.8.0"
     },
     {
       "type": "library",
-      "bom-ref": "geographiclib-12@2.1",
+      "bom-ref": "geographiclib-14@2.1",
       "name": "geographiclib",
       "version": "2.1",
       "purl": "pkg:pypi/geographiclib@2.1"
     },
     {
       "type": "library",
-      "bom-ref": "geopy-13@2.5.0",
+      "bom-ref": "geopy-15@2.5.0",
       "name": "geopy",
       "version": "2.5.0",
       "purl": "pkg:pypi/geopy@2.5.0"
     },
     {
       "type": "library",
-      "bom-ref": "gpsdclient-14@1.4.0",
+      "bom-ref": "gpsdclient-16@1.4.0",
       "name": "gpsdclient",
       "version": "1.4.0",
       "purl": "pkg:pypi/gpsdclient@1.4.0"
     },
     {
       "type": "library",
-      "bom-ref": "h11-15@0.16.0",
-      "name": "h11",
-      "version": "0.16.0",
-      "purl": "pkg:pypi/h11@0.16.0"
-    },
-    {
-      "type": "library",
-      "bom-ref": "httpcore-16@1.0.9",
-      "name": "httpcore",
-      "version": "1.0.9",
-      "purl": "pkg:pypi/httpcore@1.0.9"
-    },
-    {
-      "type": "library",
-      "bom-ref": "httpx-17@0.28.1",
-      "name": "httpx",
-      "version": "0.28.1",
-      "purl": "pkg:pypi/httpx@0.28.1"
-    },
-    {
-      "type": "library",
-      "bom-ref": "humanize-18@4.17.0",
+      "bom-ref": "humanize-17@4.17.0",
       "name": "humanize",
       "version": "4.17.0",
       "purl": "pkg:pypi/humanize@4.17.0"
     },
     {
       "type": "library",
-      "bom-ref": "idna-19@3.21",
+      "bom-ref": "idna-18@3.21",
       "name": "idna",
       "version": "3.21",
       "purl": "pkg:pypi/idna@3.21"
+    },
+    {
+      "type": "library",
+      "bom-ref": "markdown-19@3.11.4",
+      "name": "markdown",
+      "version": "3.11.4",
+      "purl": "pkg:pypi/markdown@3.11.4"
     },
     {
       "type": "library",
@@ -161,69 +161,84 @@
     },
     {
       "type": "library",
-      "bom-ref": "openpyxl-21@3.1.5",
+      "bom-ref": "oauthlib-21@4.0.1",
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "purl": "pkg:pypi/oauthlib@4.0.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "openpyxl-22@3.1.5",
       "name": "openpyxl",
       "version": "3.1.5",
       "purl": "pkg:pypi/openpyxl@3.1.5"
     },
     {
       "type": "library",
-      "bom-ref": "propcache-22@0.5.4",
+      "bom-ref": "propcache-23@0.5.4",
       "name": "propcache",
       "version": "0.5.4",
       "purl": "pkg:pypi/propcache@0.5.4"
     },
     {
       "type": "library",
-      "bom-ref": "psutil-23@7.2.2",
+      "bom-ref": "psutil-24@7.2.2",
       "name": "psutil",
       "version": "7.2.2",
       "purl": "pkg:pypi/psutil@7.2.2"
     },
     {
       "type": "library",
-      "bom-ref": "python-dateutil-24@4.0.0",
+      "bom-ref": "python-dateutil-25@4.0.0",
       "name": "python-dateutil",
       "version": "4.0.0",
       "purl": "pkg:pypi/python-dateutil@4.0.0"
     },
     {
       "type": "library",
-      "bom-ref": "python-dotenv-25@1.2.4",
+      "bom-ref": "python-dotenv-26@1.2.4",
       "name": "python-dotenv",
       "version": "1.2.4",
       "purl": "pkg:pypi/python-dotenv@1.2.4"
     },
     {
       "type": "library",
-      "bom-ref": "python-telegram-bot-26@22.8",
-      "name": "python-telegram-bot",
-      "version": "22.8",
-      "purl": "pkg:pypi/python-telegram-bot@22.8"
+      "bom-ref": "pyyaml-27@6.0.4",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4"
     },
     {
       "type": "library",
-      "bom-ref": "typing-extensions-27@4.16.0",
-      "name": "typing-extensions",
-      "version": "4.16.0",
-      "purl": "pkg:pypi/typing-extensions@4.16.0",
-      "properties": [
-        {
-          "name": "uv:package:marker",
-          "value": "python_full_version < '3.15'"
-        }
-      ]
+      "bom-ref": "requests-28@2.34.2",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2"
     },
     {
       "type": "library",
-      "bom-ref": "tzdata-28@2026.6",
+      "bom-ref": "requests-oauthlib-29@2.0.0",
+      "name": "requests-oauthlib",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/requests-oauthlib@2.0.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "tzdata-30@2026.6",
       "name": "tzdata",
       "version": "2026.6",
       "purl": "pkg:pypi/tzdata@2026.6"
     },
     {
       "type": "library",
-      "bom-ref": "yarl-29@1.25.1",
+      "bom-ref": "urllib3-31@2.8.0",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "yarl-32@1.25.1",
       "name": "yarl",
       "version": "1.25.1",
       "purl": "pkg:pypi/yarl@1.25.1"
@@ -239,23 +254,29 @@
         "aiohappyeyeballs-2@2.7.1",
         "aiosignal-4@1.4.0",
         "attrs-7@26.1.0",
-        "frozenlist-11@1.8.0",
+        "frozenlist-13@1.8.0",
         "multidict-20@7.2.1",
-        "propcache-22@0.5.4",
-        "yarl-29@1.25.1"
+        "propcache-23@0.5.4",
+        "yarl-32@1.25.1"
       ]
     },
     {
       "ref": "aiosignal-4@1.4.0",
       "dependsOn": [
-        "frozenlist-11@1.8.0"
+        "frozenlist-13@1.8.0"
       ]
     },
     {
-      "ref": "anyio-5@4.16.0",
+      "ref": "apprise-5@2.4.0",
       "dependsOn": [
-        "idna-19@3.21",
-        "typing-extensions-27@4.16.0"
+        "certifi-9@2026.11.20",
+        "click-11@8.5.1",
+        "markdown-19@3.11.4",
+        "pyyaml-27@6.0.4",
+        "requests-28@2.34.2",
+        "requests-oauthlib-29@2.0.0",
+        "tzdata-30@2026.6",
+        "urllib3-31@2.8.0"
       ]
     },
     {
@@ -267,113 +288,118 @@
     {
       "ref": "callsign-regex-8@0.7.1",
       "dependsOn": [
-        "openpyxl-21@3.1.5"
+        "openpyxl-22@3.1.5"
       ]
     },
     {
       "ref": "certifi-9@2026.11.20"
     },
     {
-      "ref": "et-xmlfile-10@2.0.0"
+      "ref": "charset-normalizer-10@3.5.3"
     },
     {
-      "ref": "frozenlist-11@1.8.0"
+      "ref": "click-11@8.5.1"
     },
     {
-      "ref": "geographiclib-12@2.1"
+      "ref": "et-xmlfile-12@2.0.0"
     },
     {
-      "ref": "geopy-13@2.5.0",
+      "ref": "frozenlist-13@1.8.0"
+    },
+    {
+      "ref": "geographiclib-14@2.1"
+    },
+    {
+      "ref": "geopy-15@2.5.0",
       "dependsOn": [
-        "geographiclib-12@2.1"
+        "geographiclib-14@2.1"
       ]
     },
     {
-      "ref": "gpsdclient-14@1.4.0"
+      "ref": "gpsdclient-16@1.4.0"
     },
     {
-      "ref": "h11-15@0.16.0"
+      "ref": "humanize-17@4.17.0"
     },
     {
-      "ref": "httpcore-16@1.0.9",
-      "dependsOn": [
-        "certifi-9@2026.11.20",
-        "h11-15@0.16.0"
-      ]
+      "ref": "idna-18@3.21"
     },
     {
-      "ref": "httpx-17@0.28.1",
-      "dependsOn": [
-        "anyio-5@4.16.0",
-        "certifi-9@2026.11.20",
-        "httpcore-16@1.0.9",
-        "idna-19@3.21"
-      ]
-    },
-    {
-      "ref": "humanize-18@4.17.0"
-    },
-    {
-      "ref": "idna-19@3.21"
+      "ref": "markdown-19@3.11.4"
     },
     {
       "ref": "multidict-20@7.2.1"
     },
     {
-      "ref": "openpyxl-21@3.1.5",
+      "ref": "oauthlib-21@4.0.1"
+    },
+    {
+      "ref": "openpyxl-22@3.1.5",
       "dependsOn": [
-        "et-xmlfile-10@2.0.0"
+        "et-xmlfile-12@2.0.0"
       ]
     },
     {
-      "ref": "propcache-22@0.5.4"
+      "ref": "propcache-23@0.5.4"
     },
     {
-      "ref": "psutil-23@7.2.2"
+      "ref": "psutil-24@7.2.2"
     },
     {
-      "ref": "python-dateutil-24@4.0.0",
+      "ref": "python-dateutil-25@4.0.0",
       "dependsOn": [
-        "tzdata-28@2026.6"
+        "tzdata-30@2026.6"
       ]
     },
     {
-      "ref": "python-dotenv-25@1.2.4"
+      "ref": "python-dotenv-26@1.2.4"
     },
     {
-      "ref": "python-telegram-bot-26@22.8",
-      "dependsOn": [
-        "httpcore-16@1.0.9",
-        "httpx-17@0.28.1"
-      ]
+      "ref": "pyyaml-27@6.0.4"
     },
     {
       "ref": "raspiaprs-1@0.1b17",
       "dependsOn": [
         "aiohttp-3@3.14.5",
+        "apprise-5@2.4.0",
         "aprslib-6@0.7.2",
         "callsign-regex-8@0.7.1",
-        "geopy-13@2.5.0",
-        "gpsdclient-14@1.4.0",
-        "humanize-18@4.17.0",
-        "psutil-23@7.2.2",
-        "python-dateutil-24@4.0.0",
-        "python-dotenv-25@1.2.4",
-        "python-telegram-bot-26@22.8"
+        "geopy-15@2.5.0",
+        "gpsdclient-16@1.4.0",
+        "humanize-17@4.17.0",
+        "psutil-24@7.2.2",
+        "python-dateutil-25@4.0.0",
+        "python-dotenv-26@1.2.4"
       ]
     },
     {
-      "ref": "typing-extensions-27@4.16.0"
-    },
-    {
-      "ref": "tzdata-28@2026.6"
-    },
-    {
-      "ref": "yarl-29@1.25.1",
+      "ref": "requests-28@2.34.2",
       "dependsOn": [
-        "idna-19@3.21",
+        "certifi-9@2026.11.20",
+        "charset-normalizer-10@3.5.3",
+        "idna-18@3.21",
+        "urllib3-31@2.8.0"
+      ]
+    },
+    {
+      "ref": "requests-oauthlib-29@2.0.0",
+      "dependsOn": [
+        "oauthlib-21@4.0.1",
+        "requests-28@2.34.2"
+      ]
+    },
+    {
+      "ref": "tzdata-30@2026.6"
+    },
+    {
+      "ref": "urllib3-31@2.8.0"
+    },
+    {
+      "ref": "yarl-32@1.25.1",
+      "dependsOn": [
+        "idna-18@3.21",
         "multidict-20@7.2.1",
-        "propcache-22@0.5.4"
+        "propcache-23@0.5.4"
       ]
     }
   ]
