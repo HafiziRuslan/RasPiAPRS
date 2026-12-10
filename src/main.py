@@ -1608,14 +1608,15 @@ class NotificationLogger:
 		self.logger = logging.getLogger('RasPiAPRS.NotificationLogger')
 		import apprise
 
-		self.apprise = apprise.Apprise()
+		self.apprise = apprise
+		self.apprise_api = apprise.Apprise()
 		self.notif_enabled = False
 
 		if self.cfg.apprise_urls:
 			valid_urls = 0
 			for url in self.cfg.apprise_urls:
 				formatted_url = self._format_tgram_url(url, self.cfg.tgram_tid)
-				if self.apprise.add(formatted_url):
+				if self.apprise_api.add(formatted_url):
 					valid_urls += 1
 				else:
 					self.logger.warning('Invalid Apprise URL ignored: %s', url)
@@ -1647,21 +1648,22 @@ class NotificationLogger:
 					if url.lower().startswith(('tgram://', 'telegram://')):
 						default_url = self._format_tgram_url(url, self.cfg.tgram_tid)
 						custom_url = self._format_tgram_url(url, tid)
-						self.apprise.remove(default_url)
-						self.apprise.add(custom_url)
+						self.apprise_api.remove(default_url)
+						self.apprise_api.add(custom_url)
 						removed_urls.append(default_url)
 						added_urls.append(custom_url)
-			body = f'\n\n{message}\n\n<code>{self.cfg.app_name}</code>'
+			body = '\n\n' if title else ''
+			body += f'{message}\n\n<code>{self.cfg.app_name}</code>'
 			loop = asyncio.get_running_loop()
-			await loop.run_in_executor(None, lambda: self.apprise.notify(body=body, title=title, body_format=self.apprise.NotifyFormat.HTML))
+			await loop.run_in_executor(None, lambda: self.apprise_api.notify(body=body, title=title, body_format=self.apprise.NotifyFormat.HTML))
 			self.logger.info('Notification sent via Apprise.')
 		except Exception as e:
 			self.logger.error('Failed to send notification via Apprise: %s', e)
 		finally:
 			for custom_url in added_urls:
-				self.apprise.remove(custom_url)
+				self.apprise_api.remove(custom_url)
 			for default_url in removed_urls:
-				self.apprise.add(default_url)
+				self.apprise_api.add(default_url)
 
 
 class APRSSender:
