@@ -34,6 +34,7 @@ import sys
 import tempfile
 import time
 import tomllib
+import urllib.parse
 from collections import UserDict, deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -99,18 +100,10 @@ class Config:
 	smartbeaconing_slow_rate: int = 600
 	smartbeaconing_slow_speed: int = 10
 	smartbeaconing_turn_slope: int = 255
-	telegram_enabled: bool = False
-	telegram_token: str | None = None
-	telegram_cid: str | None = None
-	telegram_tid: int | None = None
-	telegram_loc_tid: int | None = None
-	telegram_msg_tid: int | None = None
-	whatsapp_enabled: bool = False
-	whatsapp_number: str | None = None
-	whatsapp_apikey: str | None = None
-	signal_enabled: bool = False
-	signal_number: str | None = None
-	signal_apikey: str | None = None
+	apprise_urls: list[str] = field(default_factory=list)
+	tgram_enabled: bool = False
+	tgram_tid: int | None = None
+	tgram_msg_tid: int | None = None
 	aprsphnet_enabled: bool = False
 	aprsm7cov_enabled: bool = False
 	aprssares_enabled: bool = False
@@ -278,21 +271,12 @@ class Config:
 			self.smartbeaconing_min_turn_angle = self._env_get_int('SMARTBEACONING_MINTURNANGLE', 28)
 			self.smartbeaconing_turn_slope = self._env_get_int('SMARTBEACONING_TURNSLOPE', 255)
 			self.smartbeaconing_min_turn_time = self._env_get_int('SMARTBEACONING_MINTURNTIME', 5)
-		self.telegram_enabled = self._env_get_bool('TELEGRAM_ENABLE')
-		if self.telegram_enabled:
-			self.telegram_token = os.getenv('TELEGRAM_TOKEN')
-			self.telegram_cid = os.getenv('TELEGRAM_CHAT_ID')
-			self.telegram_tid = self._env_get_int_or_none('TELEGRAM_TOPIC_ID')
-			self.telegram_msg_tid = self._env_get_int_or_none('TELEGRAM_MSG_TOPIC_ID')
-			self.telegram_loc_tid = self._env_get_int_or_none('TELEGRAM_LOC_TOPIC_ID')
-		self.whatsapp_enabled = self._env_get_bool('WHATSAPP_ENABLE')
-		if self.whatsapp_enabled:
-			self.whatsapp_number = os.getenv('WHATSAPP_NUMBER')
-			self.whatsapp_apikey = os.getenv('WHATSAPP_API_KEY')
-		self.signal_enabled = self._env_get_bool('SIGNAL_ENABLE')
-		if self.signal_enabled:
-			self.signal_number = os.getenv('SIGNAL_NUMBER')
-			self.signal_apikey = os.getenv('SIGNAL_API_KEY')
+		apprise_urls_raw = os.getenv('APPRISE_URLS', '')
+		self.apprise_urls = [u.strip() for u in apprise_urls_raw.split() if u.strip()]
+		self.tgram_enabled = any(u.lower().startswith(('tgram://', 'telegram://')) for u in self.apprise_urls)
+		if self.tgram_enabled:
+			self.tgram_tid = self._env_get_int_or_none('TGRAM_TOPIC_ID')
+			self.tgram_msg_tid = self._env_get_int_or_none('TGRAM_MSG_TOPIC_ID')
 		self.aprsphnet_enabled = self._env_get_bool('APRSPHNET_ENABLE')
 		self.aprsm7cov_enabled = self._env_get_bool('APRSM7COV_ENABLE')
 		self.aprssares_enabled = self._env_get_bool('APRSSARES_ENABLE')
@@ -1030,7 +1014,7 @@ class Geolocation:
 		if self._geolocator is None:
 			self._geolocator = Nominatim(user_agent=f'{self._app_name} (+{self._project_url})', timeout=10)
 		try:
-			location = self._geolocator.reverse((lat, lon), exactly_one=True, namedetails=True, addressdetails=True)
+			location = self._geolocator.reverse((lat, lon), exactly_one=True, nameddetails=True, addressdetails=True)
 			if location:
 				address = location.raw['address']
 				self._cache[coord_key] = address
@@ -1600,303 +1584,92 @@ class ScheduledMessageHandler:
 		try:
 			parsed = aprslib.parse(payload)
 			if await aprs_sender.send_packet(payload, name):
-				tg_msg = f'<u>Message {name}</u>\n\n<b>From</b>: {parsed["from"]}'
-				wa_msg = f'_Message {name}_\n\n*From*: {parsed["from"]}'
-				sg_msg = f'Message {name}\n\nFrom: {parsed["from"]}'
+				msg = f'<b>From</b>: {parsed["from"]}'
 				if parsed.get('via'):
-					tg_msg += f'\n<b>via</b>: {parsed["via"]}'
-					wa_msg += f'\n*via*: {parsed["via"]}'
-					sg_msg += f'\nvia: {parsed["via"]}'
+					msg += f'\n<b>via</b>: {parsed["via"]}'
 				path_list = parsed.get('path')
 				if path_list:
-					tg_msg += f'\n<b>Path</b>: {", ".join(path_list)}'
-					wa_msg += f'\n*Path*: {", ".join(path_list)}'
-					sg_msg += f'\nPath: {", ".join(path_list)}'
-				tg_msg += f'\n<b>To</b>: {parsed["addresse"]}\n<b>Text</b>: {parsed["message_text"]}'
-				wa_msg += f'\n*To*: {parsed["addresse"]}\n*Text*: {parsed["message_text"]}'
-				sg_msg += f'\nTo: {parsed["addresse"]}\nText: {parsed["message_text"]}'
+					msg += f'\n<b>Path</b>: {", ".join(path_list)}'
+				msg += f'\n<b>To</b>: {parsed["addresse"]}\n<b>Text</b>: {parsed["message_text"]}'
 				if parsed.get('msgNo'):
-					tg_msg += f'\n<b>ID</b>: {parsed["msgNo"]}'
-					wa_msg += f'\n*ID*: {parsed["msgNo"]}'
-					sg_msg += f'\nID: {parsed["msgNo"]}'
-				await aprs_sender.tg_logger.log(tg_msg, tid=self.cfg.telegram_msg_tid)
-				await aprs_sender.wa_logger.log(wa_msg)
-				await aprs_sender.sg_logger.log(sg_msg)
+					msg += f'\n<b>ID</b>: {parsed["msgNo"]}'
+				await aprs_sender.notif.log(msg, title=f'TX Message {name}', tid=self.cfg.tgram_msg_tid)
 				return True
 		except APRSParseError as err:
 			logging.error('APRS packet parsing error at %s: %s', name, err)
 		return False
 
 
-class TelegramLogger:
-	"""Class to handle logging to Telegram."""
+class NotificationLogger:
+	"""Class to handle logging to Apprise."""
 
 	def __init__(self, cfg):
 		self.cfg = cfg
-		self.enabled = cfg.telegram_enabled
-		self.bot = None
-		self.logger = logging.getLogger('RasPiAPRS.TelegramLogger')
-		if not self.enabled:
-			return
-		self.token = cfg.telegram_token
-		self.chat_id = cfg.telegram_cid
-		if not self.token or not self.chat_id:
-			self.logger.error('Telegram token or chat ID is missing. Disabling Telegram logging.')
-			self.enabled = False
-			return
-		import telegram
+		self.logger = logging.getLogger('RasPiAPRS.NotificationLogger')
+		import apprise
 
-		self.bot = telegram.Bot(self.token)
-		self.tid = cfg.telegram_tid
-		self.loc_tid = cfg.telegram_loc_tid
+		self.apprise = apprise.Apprise()
+		self.notif_enabled = False
 
-	async def __aenter__(self):
-		"""Enter the asynchronous context."""
-		return self
-
-	async def __aexit__(self, exc_type, exc_val, exc_tb):
-		"""Exit the asynchronous context and stop live location."""
-		if self.enabled and self.bot:
-			await self.stop_location()
-
-	async def _call_with_retry(self, func, *args, **kwargs):
-		"""Retry Telegram API calls with exponential backoff."""
-		import telegram
-
-		max_retries = 3
-		delay = 1
-		for attempt in range(max_retries):
-			try:
-				return await func(*args, **kwargs)
-			except (telegram.error.NetworkError, telegram.error.TimedOut) as e:
-				if attempt == max_retries - 1:
-					raise
-				self.logger.warning('Telegram API error (attempt %d/%d): %s. Retrying in %ds...', attempt + 1, max_retries, e, delay)
-				await asyncio.sleep(delay)
-				delay *= 2
-
-	async def log(self, tg_message: str, lat: float = 0.0, lon: float = 0.0, cse: float = 0.0, tid: int | None = None):
-		"""Send log message and optionally location to Telegram channel."""
-		if not self.enabled or not self.bot:
-			return
-		try:
-			if lat != 0 and lon != 0:
-				await self._update_location(lat, lon, cse)
-			message = f'{tg_message}\n\n<code>{self.cfg.app_name}</code>'
-			msg_kwargs = {
-				'chat_id': self.chat_id,
-				'text': message,
-				'parse_mode': 'HTML',
-				'link_preview_options': {'is_disabled': True, 'prefer_small_media': True, 'show_above_text': True},
-			}
-			current_tid = tid if tid is not None else self.tid
-			if current_tid:
-				msg_kwargs['message_thread_id'] = current_tid
-			msg = await self._call_with_retry(self.bot.send_message, **msg_kwargs)
-			self.logger.info('Sent message to Telegram: %s/%s/%s', msg.chat_id, msg.message_thread_id, msg.message_id)
-		except Exception as e:
-			self.logger.error('Failed to send message to Telegram: %s', e)
-
-	def _read_tg_loc_id(self):
-		"""Reads location message ID and start time from file."""
-		if not os.path.exists(self.cfg.tg_loc_id_file):
-			return None, None
-		try:
-			with open(self.cfg.tg_loc_id_file, 'r') as f:
-				parts = f.read().split(':')
-				msg_id = int(parts[0])
-				start_time = float(parts[1]) if len(parts) > 1 else time.time()
-				return msg_id, start_time
-		except (OSError, ValueError, IndexError) as e:
-			self.logger.warning('Could not read or parse location ID file: %s', e)
-			return None, None
-
-	def _write_tg_loc_id(self, msg_id, start_time):
-		"""Writes location message ID and start time to file."""
-		try:
-			with open(self.cfg.tg_loc_id_file, 'w') as f:
-				f.write(f'{msg_id}:{start_time}')
-		except OSError as e:
-			self.logger.error('Failed to save location ID: %s', e)
-
-	def _remove_tg_loc_id_file(self):
-		"""Removes the location ID file."""
-		if os.path.exists(self.cfg.tg_loc_id_file):
-			try:
-				os.remove(self.cfg.tg_loc_id_file)
-			except OSError as e:
-				self.logger.error('Failed to remove location ID file: %s', e)
-
-	async def _update_location(self, lat, lon, cse):
-		"""Update or send live location."""
-		loc_msg_id, start_time = self._read_tg_loc_id()
-		if loc_msg_id and start_time and await self._try_edit_live_location(loc_msg_id, start_time, lat, lon, cse):
-			return
-		await self._send_new_live_location(lat, lon, cse)
-
-	async def _try_edit_live_location(self, msg_id, start_time, lat, lon, cse):
-		"""Attempt to edit an existing live location message."""
-		try:
-			edit_kwargs = {
-				'chat_id': self.chat_id,
-				'message_id': msg_id,
-				'latitude': lat,
-				'longitude': lon,
-				'heading': cse if cse > 0 else None,
-				'live_period': int(time.time() - start_time + 86400),
-			}
-			eloc = await self._call_with_retry(self.bot.edit_message_live_location, **edit_kwargs)
-			self.logger.info('Edited location in Telegram: %s/%s', eloc.chat_id, eloc.message_id)
-			return True
-		except Exception as e:
-			if 'message is not modified' in str(e):
-				self.logger.debug('Live location not modified.')
-				return True
-			self.logger.warning('Failed to edit location in Telegram: %s. Sending a new one.', e)
-			return False
-
-	async def _send_new_live_location(self, lat, lon, cse):
-		"""Send a new live location message."""
-		try:
-			loc_kwargs = {'chat_id': self.chat_id, 'latitude': lat, 'longitude': lon, 'heading': cse if cse > 0 else None, 'live_period': 86400}
-			if self.loc_tid:
-				loc_kwargs['message_thread_id'] = self.loc_tid
-			elif self.tid:
-				loc_kwargs['message_thread_id'] = self.tid
-			loc = await self._call_with_retry(self.bot.send_location, **loc_kwargs)
-			self.logger.info('Sent location to Telegram: %s/%s/%s', loc.chat_id, loc.message_thread_id, loc.message_id)
-			self._write_tg_loc_id(loc.message_id, time.time())
-		except Exception as e:
-			self.logger.error('Failed to send new location to Telegram: %s', e)
-
-	async def stop_location(self):
-		"""Stop live location sharing."""
-		if not self.enabled or not self.bot:
-			return
-		tg_loc_id, _ = self._read_tg_loc_id()
-		if not tg_loc_id:
-			return
-		try:
-			await self._call_with_retry(self.bot.stop_message_live_location, chat_id=self.chat_id, message_id=tg_loc_id)
-			self.logger.info('Stopped live location in Telegram: %s/%s', self.chat_id, tg_loc_id)
-		except Exception as e:
-			self.logger.warning('Failed to stop live location in Telegram: %s', e)
-		finally:
-			self._remove_tg_loc_id_file()
-
-
-class WhatsAppLogger:
-	"""Class to handle sending WhatsApp messages via CallMeBot API."""
-
-	def __init__(self, cfg):
-		self.cfg = cfg
-		self.enabled = cfg.whatsapp_enabled
-		self.number = cfg.whatsapp_number
-		self.apikey = cfg.whatsapp_apikey
-		self.logger = logging.getLogger('RasPiAPRS.WhatsAppLogger')
-		if not self.enabled:
-			return
-		if not self.number or not self.apikey:
-			self.logger.error('WhatsApp number or API key is missing. Disabling WhatsApp logging.')
-			self.enabled = False
-			return
-
-	async def __aenter__(self):
-		"""Enter the asynchronous context."""
-		return self
-
-	async def __aexit__(self, exc_type, exc_val, exc_tb):
-		"""Exit the asynchronous context."""
-
-	async def log(self, message: str):
-		"""Send a formatted message to WhatsApp via CallMeBot API."""
-		if not self.enabled:
-			return False
-		clean_number = f'+{re.sub(r"\D", "", self.number)}'
-		if not clean_number:
-			self.logger.error('WhatsApp number is invalid. Cannot send message.')
-			return False
-		import urllib.parse
-
-		encoded_message = urllib.parse.quote_plus(f'{message}\n\n`{self.cfg.app_name}`')
-		api_url = f'https://api.callmebot.com/whatsapp.php?phone={clean_number}&apikey={self.apikey}&text={encoded_message}'
-		try:
-			async with aiohttp.ClientSession() as session, session.get(api_url) as response:
-				response_text = await response.text()
-				response_text = re.sub(r'<[^>]+>', '', response_text).strip()
-				if response.status == 200:
-					self.logger.info('Successfully sent WhatsApp message via CallMeBot API (Status: %d, Response: %s)', response.status, response_text)
-					return True
+		if self.cfg.apprise_urls:
+			valid_urls = 0
+			for url in self.cfg.apprise_urls:
+				formatted_url = self._format_tgram_url(url, self.cfg.tgram_tid)
+				if self.apprise.add(formatted_url):
+					valid_urls += 1
 				else:
-					self.logger.error('Failed to send WhatsApp message via CallMeBot API (Status: %d, Response: %s)', response.status, response_text)
-					return False
-		except Exception as e:
-			self.logger.error('Error sending WhatsApp message via CallMeBot API: %s', e)
-			return False
-
-
-class SignalLogger:
-	"""Class to handle sending Signal messages via CallMeBot API."""
-
-	def __init__(self, cfg):
-		self.cfg = cfg
-		self.enabled = cfg.signal_enabled
-		self.number = cfg.signal_number
-		self.apikey = cfg.signal_apikey
-		self.logger = logging.getLogger('RasPiAPRS.SignalLogger')
-		if not self.enabled:
-			return
-		if not self.number or not self.apikey:
-			self.logger.error('Signal number or API key is missing. Disabling Signal logging.')
-			self.enabled = False
-			return
-
-	async def __aenter__(self):
-		"""Enter the asynchronous context."""
-		return self
-
-	async def __aexit__(self, exc_type, exc_val, exc_tb):
-		"""Exit the asynchronous context."""
-
-	async def log(self, message: str):
-		"""Send a formatted message to Signal via CallMeBot API."""
-		if not self.enabled:
-			return False
-		uuid_pattern = r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
-		if re.fullmatch(uuid_pattern, self.number):
-			clean_number = self.number
+					self.logger.warning('Invalid Apprise URL ignored: %s', url)
+			if valid_urls > 0:
+				self.notif_enabled = True
+			else:
+				self.logger.error('No valid Apprise URLs found. Disabling notifications.')
 		else:
-			clean_number = f'+{re.sub(r"\D", "", self.number)}'
-		if not clean_number:
-			self.logger.error('Signal number is invalid. Cannot send message.')
-			return False
-		import urllib.parse
+			self.logger.error('APPRISE_URLS is missing or empty. Disabling notifications.')
 
-		encoded_message = urllib.parse.quote_plus(f'{message}\n\n{self.cfg.app_name}')
-		api_url = f'https://signal.callmebot.com/signal/send.php?phone={clean_number}&apikey={self.apikey}&text={encoded_message}'
+	def _format_tgram_url(self, url: str, tid: int | None) -> str:
+		if tid is not None and url.lower().startswith(('tgram://', 'telegram://')):
+			parsed = urllib.parse.urlparse(url)
+			query_params = urllib.parse.parse_qs(parsed.query)
+			query_params['topic'] = [str(tid)]
+			new_query = urllib.parse.urlencode(query_params, doseq=True)
+			return urllib.parse.urlunparse(parsed._replace(query=new_query))
+		return url
+
+	async def log(self, message: str, title: str | None = None, tid: int | None = None):
+		"""Send log message to Apprise services."""
+		if not self.notif_enabled:
+			return
+		removed_urls = []
+		added_urls = []
 		try:
-			async with aiohttp.ClientSession() as session, session.get(api_url) as response:
-				response_text = await response.text()
-				response_text = re.sub(r'<[^>]+>', '', response_text).strip()
-				if response.status == 200:
-					self.logger.info('Successfully sent Signal message via CallMeBot API:  (Status: %d, Response: %s)', response.status, response_text)
-					return True
-				else:
-					self.logger.error('Failed to send Signal message via CallMeBot API (Status: %d, Response: %s)', response.status, response_text)
-					return False
+			if tid is not None and tid != self.cfg.tgram_tid:
+				for url in self.cfg.apprise_urls:
+					if url.lower().startswith(('tgram://', 'telegram://')):
+						default_url = self._format_tgram_url(url, self.cfg.tgram_tid)
+						custom_url = self._format_tgram_url(url, tid)
+						self.apprise.remove(default_url)
+						self.apprise.add(custom_url)
+						removed_urls.append(default_url)
+						added_urls.append(custom_url)
+			body = f'\n\n{message}\n\n<code>{self.cfg.app_name}</code>'
+			loop = asyncio.get_running_loop()
+			await loop.run_in_executor(None, lambda: self.apprise.notify(body=body, title=title, body_format=self.apprise.NotifyFormat.HTML))
+			self.logger.info('Notification sent via Apprise.')
 		except Exception as e:
-			self.logger.error('Error sending Signal message via CallMeBot API: %s', e)
-			return False
+			self.logger.error('Failed to send notification via Apprise: %s', e)
+		finally:
+			for custom_url in added_urls:
+				self.apprise.remove(custom_url)
+			for default_url in removed_urls:
+				self.apprise.add(default_url)
 
 
 class APRSSender:
 	"""Class to handle APRS connection and packet sending."""
 
-	def __init__(self, cfg, tg_logger, wa_logger, sg_logger, sys_stats, gps_handler, geolocation, telem_seq):
+	def __init__(self, cfg, notif, sys_stats, gps_handler, geolocation, telem_seq):
 		self.cfg = cfg
-		self.tg_logger = tg_logger
-		self.wa_logger = wa_logger
-		self.sg_logger = sg_logger
+		self.notif = notif
 		self.sys_stats = sys_stats
 		self.gps_handler = gps_handler
 		self.geolocation = geolocation
@@ -1948,7 +1721,7 @@ class APRSSender:
 					raise APRSConnectionError('Failed to verify connection state after connect.')
 				if self.cfg.aprsis_filter:
 					await loop.run_in_executor(None, self.ais.set_filter, self.cfg.aprsis_filter)
-					logging.info('APRS-IS filter set to: %s', self.cfg.aprsis_filter)
+					logging.info('APRS-IS filter set to: %s', self.aprsis_filter)
 				if self.ais._connected:
 					logging.info('Connected to APRS-IS server %s:%d as %s', self.ais.server[0], self.ais.server[1], self.ais.callsign)
 					return
@@ -2058,17 +1831,10 @@ class APRSSender:
 									else:
 										reply = f'{self.cfg.from_call}>{self.cfg.to_call}::{from_call:9s}:Unknown query. Try ?APRS?'
 										await self.send_packet(reply, 'query-reply')
-
-								tg_msg = f'<u>APRS {msg_head} Received</u>\n\n<b>From</b>: {from_call}\n<b>Text</b>: {message_text}'
-								wa_msg = f'_APRS {msg_head} Received_\n\n*From*: {from_call}\n*Text*: {message_text}'
-								sg_msg = f'APRS {msg_head} Received\n\nFrom: {from_call}\nText: {message_text}'
+								msg = f'<b>From</b>: {from_call}\n<b>Text</b>: {message_text}'
 								if msg_no:
-									tg_msg += f'\n<b>ID</b>: {msg_no}'
-									wa_msg += f'\n*ID*: {msg_no}'
-									sg_msg += f'\nID: {msg_no}'
-								await self.tg_logger.log(tg_msg, tid=self.cfg.telegram_msg_tid)
-								await self.wa_logger.log(wa_msg)
-								await self.sg_logger.log(sg_msg)
+									msg += f'\n<b>ID</b>: {msg_no}'
+								await self.notif.log(msg, title=f'RX Message {msg_head}', tid=self.cfg.tgram_msg_tid)
 
 						asyncio.create_task(respond())
 				else:
@@ -2127,8 +1893,7 @@ class APRSSender:
 		if self.cfg.symbol_overlay and symb not in ['(', '>']:
 			symbt = self.cfg.symbol_overlay
 		extstr = ''
-		ext_tg = ''
-		ext_wa = ''
+		cur_ext = ''
 		if not is_moving:
 			extstr = mmdvmphg
 			if mmdvmphg.startswith('PHG') and len(mmdvmphg) == 7:
@@ -2139,77 +1904,32 @@ class APRSSender:
 				p_w, h_ft, dir_deg = p * p, 10 * (2**h), d * 45
 				dir_txt = ['Omni', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW', 'N'][d]
 				dir_deg = f' ({dir_deg}°)' if d > 0 else ''
-				ext_tg = (
+				cur_ext = (
 					f'\n\t{mmdvmphg}'
 					f'\n\t\t<b>Power</b>: {humanize.metric(int(p_w), "W", precision=1)}'
 					f'\n\t\t<b>Height</b>: {humanize.metric(int(h_ft), "ft", precision=1)}'
 					f'\n\t\t<b>Gain</b>: {humanize.metric(int(g), "dB", precision=1)}'
 					f'\n\t\t<b>Direction</b>: {dir_txt}{dir_deg}'
 				)
-				ext_wa = (
-					f'\n\t{mmdvmphg}'
-					f'\n\t\t*Power*: {humanize.metric(int(p_w), "W", precision=1)}'
-					f'\n\t\t*Height*: {humanize.metric(int(h_ft), "ft", precision=1)}'
-					f'\n\t\t*Gain*: {humanize.metric(int(g), "dB", precision=1)}'
-					f'\n\t\t*Direction*: {dir_txt}{dir_deg}'
-				)
-				ext_sg = (
-					f'\n\t{mmdvmphg}'
-					f'\n\t\tPower: {humanize.metric(int(p_w), "W", precision=1)}'
-					f'\n\t\tHeight: {humanize.metric(int(h_ft), "ft", precision=1)}'
-					f'\n\t\tGain: {humanize.metric(int(g), "dB", precision=1)}'
-					f'\n\t\tDirection: {dir_txt}{dir_deg}'
-				)
 		else:
 			extstr = f'{csestr}/{spdknt}'
-			ext_tg = (
+			cur_ext = (
 				f'\n\t<b>Heading</b>: {int(cur_cse)}°'
 				f'\n\t<b>Speed</b>: {humanize.metric(float(spdkmh), "km/h", precision=1)} | {humanize.metric(float(spdknt), "kn", precision=1)} | {humanize.metric(cur_spd, "m/s")}'
 			)
-			ext_wa = (
-				f'\n\t*Heading*: {int(cur_cse)}°'
-				f'\n\t*Speed*: {humanize.metric(float(spdkmh), "km/h", precision=1)} | {humanize.metric(float(spdknt), "kn", precision=1)} | {humanize.metric(cur_spd, "m/s")}'
-			)
-			ext_sg = (
-				f'\n\tHeading: {int(cur_cse)}°'
-				f'\n\tSpeed: {humanize.metric(float(spdkmh), "km/h", precision=1)} | {humanize.metric(float(spdknt), "kn", precision=1)} | {humanize.metric(cur_spd, "m/s")}'
-			)
 		sym_desc = symbols.get_desc(symbt, symb)
 		payload = f'{self.cfg.from_call}>{self.cfg.to_call}:/{timestamp}{latstr}{symbt}{lonstr}{symb}{extstr}{altstr}{comment}'
-		tg_pos = (
-			f'<u>{self.cfg.from_call} Position</u>\n\n'
+		msg = (
 			f'<b>Time</b>: {iso_timestamp}\n'
 			f'<b>Symbol</b>: {symbt}{symb} ({sym_desc})\n'
 			f'<b>Position</b>:\n'
 			f'\t<b>Latitude</b>: {cur_lat}\n'
 			f'\t<b>Longitude</b>: {cur_lon}\n'
-			f'\t<b>Altitude</b>: {cur_alt}m{ext_tg}\n'
+			f'\t<b>Altitude</b>: {cur_alt}m{cur_ext}\n'
 			f'<b>Comment</b>: {comment}'
 		)
-		wa_pos = (
-			f'_{self.cfg.from_call} Position_\n\n'
-			f'*Time*: {iso_timestamp}\n'
-			f'*Symbol*: {symbt}{symb} _({sym_desc})_\n'
-			f'*Position*:\n'
-			f'\t*Latitude*: {cur_lat}\n'
-			f'\t*Longitude*: {cur_lon}\n'
-			f'\t*Altitude*: {cur_alt}m{ext_wa}\n'
-			f'*Comment*: {comment}'
-		)
-		sg_pos = (
-			f'{self.cfg.from_call} Position\n\n'
-			f'Time: {iso_timestamp}\n'
-			f'Symbol: {symbt}{symb} ({sym_desc})\n'
-			f'Position:\n'
-			f'\tLatitude: {cur_lat}\n'
-			f'\tLongitude: {cur_lon}\n'
-			f'\tAltitude: {cur_alt}m{ext_sg}\n'
-			f'Comment: {comment}'
-		)
 		if await self.send_packet(payload, 'position'):
-			await self.tg_logger.log(tg_pos, cur_lat, cur_lon, cur_cse)
-			await self.wa_logger.log(wa_pos)
-			await self.sg_logger.log(sg_pos)
+			await self.notif.log(msg, title=f'{self.cfg.from_call} Position')
 			return True
 		return False
 
@@ -2224,31 +1944,14 @@ class APRSSender:
 			units.append('sats')
 			eqns.append('0,1,0')
 		payload = f'{caller}PARM.{",".join(params)}\r\n{caller}UNIT.{",".join(units)}\r\n{caller}EQNS.{",".join(eqns)}'
-		tg_hdr = (
-			f'<u>{self.cfg.from_call} Header</u>\n\n'
+		msg = (
 			f'<b>Parameters</b>: {",".join(params)}\n'
 			f'<b>Units</b>: {",".join(units)}\n'
 			f'<b>Equations</b>: {",".join(eqns)}\n\n'
 			f'<b>Value</b>: <code>[a,b,c]=(a×v²)+(b×v)+c</code>'
 		)
-		wa_hdr = (
-			f'_{self.cfg.from_call} Header_\n\n'
-			f'*Parameters*: {",".join(params)}\n'
-			f'*Units*: {",".join(units)}\n'
-			f'*Equations*: {",".join(eqns)}\n\n'
-			f'*Value*: `[a,b,c]=(a×v²)+(b×v)+c`'
-		)
-		sg_hdr = (
-			f'{self.cfg.from_call} Header\n\n'
-			f'Parameters: {",".join(params)}\n'
-			f'Units: {",".join(units)}\n'
-			f'Equations: {",".join(eqns)}\n\n'
-			f'Value: [a,b,c]=(a×v²)+(b×v)+c'
-		)
 		if await self.send_packet(payload, 'header'):
-			await self.tg_logger.log(tg_hdr)
-			await self.wa_logger.log(wa_hdr)
-			await self.sg_logger.log(sg_hdr)
+			await self.notif.log(msg, title=f'{self.cfg.from_call} Header')
 			return True
 		return False
 
@@ -2264,42 +1967,21 @@ class APRSSender:
 		telemmemused = int(memused / 1.0e6)
 		telemdiskused = int(diskused / 1.0e8)
 		payload = f'{self.cfg.from_call}>{self.cfg.to_call}:T#{seq:03d},{cputemp:d},{cpuload:d},{telemmemused:d},{telemdiskused:d}'
-		tg_tlm = (
-			f'<u>{self.cfg.from_call} Telemetry</u>\n\n'
+		msg = (
 			f'<b>Sequence</b>: #{seq}\n'
 			f'<b>CPU Temp</b>: {cputemp / 10:.1f} °C\n'
 			f'<b>CPU Load</b>: {cpuload / 10:.1f} %\n'
 			f'<b>RAM Used</b>: {humanize.naturalsize(memused, binary=True)}\n'
 			f'<b>ROM Used</b>: {humanize.naturalsize(diskused, binary=True)}'
 		)
-		wa_tlm = (
-			f'_{self.cfg.from_call} Telemetry_\n\n'
-			f'*Sequence*: #{seq}\n'
-			f'*CPU Temp*: {cputemp / 10:.1f} °C\n'
-			f'*CPU Load*: {cpuload / 10:.1f} %\n'
-			f'*RAM Used*: {humanize.naturalsize(memused, binary=True)}\n'
-			f'*ROM Used*: {humanize.naturalsize(diskused, binary=True)}'
-		)
-		sg_tlm = (
-			f'{self.cfg.from_call} Telemetry\n\n'
-			f'Sequence: #{seq}\n'
-			f'CPU Temp: {cputemp / 10:.1f} °C\n'
-			f'CPU Load: {cpuload / 10:.1f} %\n'
-			f'RAM Used: {humanize.naturalsize(memused, binary=True)}\n'
-			f'ROM Used: {humanize.naturalsize(diskused, binary=True)}'
-		)
 		if self.cfg.gpsd_enabled:
 			_, sat_data = gps_data if gps_data else await self.gps_handler.get_loc_and_sat()
 			_, uSat, nSat = sat_data
 			payload += f',{uSat:d}'
 			if nSat > 0:
-				tg_tlm += f'\n<b>GPS Lock</b>: {uSat}\n<b>GPS Avail</b>: {nSat}'
-				wa_tlm += f'\n*GPS Lock*: {uSat}\n*GPS Avail*: {nSat}'
-				sg_tlm += f'\nGPS Lock: {uSat}\nGPS Avail: {nSat}'
+				msg += f'\n<b>GPS Lock</b>: {uSat}\n<b>GPS Avail</b>: {nSat}'
 		if await self.send_packet(payload, 'telemetry'):
-			await self.tg_logger.log(tg_tlm)
-			await self.wa_logger.log(wa_tlm)
-			await self.sg_logger.log(sg_tlm)
+			await self.notif.log(msg, title=f'{self.cfg.from_call} Telemetry')
 			return True
 		return False
 
@@ -2312,13 +1994,9 @@ class APRSSender:
 		osinfo = self.sys_stats.os_info
 		message = f'using {appname} on {osinfo}, {self.cfg.project_url}'
 		payload = f'{self.cfg.from_call}>BEACON: {message}'
-		tg_beacon = f'<u>{self.cfg.from_call} Beacon</u>\n\n<b>Time</b>: {iso_timestamp}\n<b>Text</b>: {message}'
-		wa_beacon = f'_{self.cfg.from_call} Beacon_\n\n*Time*: {iso_timestamp}\n*Text*: {message}'
-		sg_beacon = f'{self.cfg.from_call} Beacon\n\nTime: {iso_timestamp}\nText: {message}'
+		msg = f'<b>Time</b>: {iso_timestamp}\n<b>Text</b>: {message}'
 		if await self.send_packet(payload, 'beacon'):
-			await self.tg_logger.log(tg_beacon)
-			await self.wa_logger.log(wa_beacon)
-			await self.sg_logger.log(sg_beacon)
+			await self.notif.log(msg, title=f'{self.cfg.from_call} Beacon')
 			return True
 		return False
 
@@ -2339,19 +2017,7 @@ class APRSSender:
 			if nSat > 0:
 				sats_info = f'gps {uSat}/{nSat}'
 		payload = f'{self.cfg.from_call}>{self.cfg.to_call}:>{timestamp}{"; ".join(filter(None, [gridsquare, near_add, uptime, traffic, sats_info]))}'
-		tg_stat = (
-			f'<u>{self.cfg.from_call} Status</u>\n\n'
-			f'<b>Time</b>: {iso_timestamp}\n'
-			f'<b>Text</b>: {"; ".join(filter(None, [gridsquare, near_add_tg, uptime, traffic, sats_info]))}'
-		)
-		wa_stat = (
-			f'_{self.cfg.from_call} Status_\n\n'
-			f'*Time*: {iso_timestamp}\n'
-			f'*Text*: {"; ".join(filter(None, [gridsquare, near_add, uptime, traffic, sats_info]))}'
-		)
-		sg_stat = (
-			f'{self.cfg.from_call} Status\n\nTime: {iso_timestamp}\nText: {"; ".join(filter(None, [gridsquare, near_add, uptime, traffic, sats_info]))}'
-		)
+		msg = f'<b>Time</b>: {iso_timestamp}\n<b>Text</b>: {"; ".join(filter(None, [gridsquare, near_add_tg, uptime, traffic, sats_info]))}'
 		if os.path.exists(self.cfg.status_file):
 			try:
 				with open(self.cfg.status_file, 'r') as f:
@@ -2365,9 +2031,7 @@ class APRSSender:
 					f.write(payload)
 			except OSError:
 				pass
-			await self.tg_logger.log(tg_stat)
-			await self.wa_logger.log(wa_stat)
-			await self.sg_logger.log(sg_stat)
+			await self.notif.log(msg, title=f'{self.cfg.from_call} Status')
 			return True
 		return False
 
@@ -2470,17 +2134,16 @@ async def initialize_session(cfg):
 		_, cfg.latitude, cfg.longitude, cfg.altitude, _, _ = loc_data
 	if cfg.latitude == 0 and cfg.longitude == 0:
 		cfg.latitude, cfg.longitude = await GPSHandler.get_coordinates()
-	tg_logger = TelegramLogger(cfg)
-	wa_logger = WhatsAppLogger(cfg)
-	sg_logger = SignalLogger(cfg)
+	notif = NotificationLogger(cfg)
 	sys_stats = SystemStats(cfg)
 	sys_stats.update_metrics()
 	geolocation = Geolocation(cfg.app_name, cfg.project_url, cfg.geoloc_cache_file)
 	telem_seq = Sequence(cfg.lib_dir, name='telem_sequence', modulo=1000)
-	aprs_sender = APRSSender(cfg, tg_logger, wa_logger, sg_logger, sys_stats, gps_handler, geolocation, telem_seq)
+	aprs_sender = APRSSender(cfg, notif, sys_stats, gps_handler, geolocation, telem_seq)
 	timer = Timer(cfg.tmp_dir)
 	sb = SmartBeaconing(cfg)
 	scheduled_msg_handler = ScheduledMessageHandler(cfg, gps_handler)
+	await aprs_sender.send_header()
 	return aprs_sender, timer, sb, sys_stats, scheduled_msg_handler, gps_handler
 
 
@@ -2497,9 +2160,7 @@ def _get_tasks(cfg, timer_tick, sb, gps_data, aprs_sender):
 		kwargs: dict
 
 	loc_data, _ = gps_data if gps_data else (None, None)
-	now = dt.datetime.now()
 	return [
-		Task((now.minute == 0 and now.second == 0), aprs_sender.send_header, (), {}),
 		Task(
 			should_send_position(cfg, timer_tick, sb, loc_data),
 			aprs_sender.send_position,
@@ -2588,21 +2249,14 @@ async def main():
 			startText = f'🚀 {appName} Started'
 			reloadText = f'🔄 {appName} Reloaded'
 			stopText = f'🛑 {appName} Stopped'
-			await aprs_sender.tg_logger.log(startText)
-			await aprs_sender.wa_logger.log(startText)
-			await aprs_sender.sg_logger.log(startText)
+			await aprs_sender.notif.log(startText)
 			try:
 				await process_loop(cfg, aprs_sender, timer, sb, sys_stats, reload_event, scheduled_msg_handler, gps_handler, gps_data)
 			finally:
 				if reload_event.is_set():
-					await aprs_sender.tg_logger.log(reloadText)
-					await aprs_sender.wa_logger.log(reloadText)
-					await aprs_sender.sg_logger.log(reloadText)
+					await aprs_sender.notif.log(reloadText)
 				else:
-					await aprs_sender.tg_logger.log(stopText)
-					await aprs_sender.wa_logger.log(stopText)
-					await aprs_sender.sg_logger.log(stopText)
-				await aprs_sender.tg_logger.stop_location()
+					await aprs_sender.notif.log(stopText)
 				if health_check_task:
 					health_check_task.cancel()
 				if gps_polling_task:

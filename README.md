@@ -34,7 +34,7 @@
 - **SmartBeaconing**: Reduces network congestion by dynamically adjusting beacon frequency based on the station's speed and heading.
 - **Mic-E Encoding**: Utilizes the Mic-E protocol to compress high-resolution GPS and status data into a compact, bandwidth-efficient format.
 - **Dynamic Symbols**: Automatically switches the APRS map icon (e.g., stationary vs. moving) based on real-time GPS motion.
-- **Remote Alerts**: Supports ~~WhatsApp~~, Signal, and Telegram Bot API for sending system status updates directly to your device.
+- **Remote Alerts**: Supports Apprise-API for sending system status updates directly to your services.
 - **Visualization**: Formats and logs telemetry data for display on platforms like `aprs.fi`.
 
 ## 🌐 APRS-IS Network (APRSnet)
@@ -168,19 +168,12 @@ The following packages are required for the application to interface with hardwa
 
 The startup script will attempt to install them automatically if they are missing.
 
-Note: to install uv using `apt`, you can use `deb.griffo.io` subscription repository.
-
-```bash
-curl -sS https://deb.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/deb.griffo.io.gpg
-echo "deb https://deb.griffo.io/apt $(lsb_release -sc 2>/dev/null) main" | sudo tee /etc/apt/sources.list.d/deb.griffo.io.list
-sudo apt update && sudo apt install uv
-```
-
 ## 📥 Installation
 
 ```bash
-git clone https://github.com/HafiziRuslan/RasPiAPRS.git
-cd RasPiAPRS
+sudo git clone https://github.com/HafiziRuslan/RasPiAPRS.git /opt/RasPiAPRS
+sudo chown -R $(id -un):$(id -gn) /opt/RasPiAPRS
+cd /opt/RasPiAPRS
 ```
 
 ## ⚙️ Configuration
@@ -189,36 +182,28 @@ Copy the sample environment file and edit it with your credentials and station s
 
 ```bash
 cp .env.sample .env
-nano .env
-```
-
-## 🚀 Starting
-
-Run the startup script with `sudo`. The script will automatically check for system dependencies, update the application, and manage the Python virtual environment.
-
-```bash
-sudo ./main.sh
+editor .env
 ```
 
 ## 🤖 AutoStart (Systemd Service)
 
 To run the bot automatically on system boot, it is recommended to use a systemd service.
 
-1. Copy the service file to the systemd directory:
+1. Adjust the *'WorkingDirectory'* and *'ExecStart'* parameters to match your installation path if differ from `/opt`:
 
     ```bash
-    sudo ln -sf $(pwd)/raspiaprs.service /etc/systemd/system
-    ```
-
-2. Adjust the *'WorkingDirectory'* and *'ExecStart'* parameters to match your installation path:
-
-    ```bash
-    sudo nano /etc/systemd/system/raspiaprs.service
+    sed -i 's|/opt/RasPiAPRS|'$(pwd)'|g' raspiaprs.service
     ```
 
     ```properties
     WorkingDirectory=/YourDir/RasPiAPRS
     ExecStart=/bin/bash /YourDir/RasPiAPRS/main.sh
+    ```
+
+2. Link the service file to the systemd directory:
+
+    ```bash
+    sudo ln -sf $(pwd)/raspiaprs.service /etc/systemd/system
     ```
 
 3. Reload the systemd daemon:
@@ -233,6 +218,14 @@ To run the bot automatically on system boot, it is recommended to use a systemd 
     sudo systemctl enable --now raspiaprs
     ```
 
+## 🚀 Starting
+
+Run the startup script with `sudo`. The script will automatically check for system dependencies, update the application, and manage the Python virtual environment.
+
+```bash
+sudo ./main.sh
+```
+
 ## 🔄 Update
 
 Manual updates are generally **not required** as `main.sh` performs a check every time it starts. To force a manual update:
@@ -245,19 +238,19 @@ git pull --autostash
 
 You can see live metrics logged by my WPSD node [9M2FZY](https://aprs.fi/telemetry/a/9M2FZY).
 
-This is the screenshot taken from `aprs.fi` of _CPU average temperature_, _CPU average load_, _Memory consumption_, _Storage consumption_, and _GPS fix detected_ from my WPSD node.
+This is the screenshot taken from `aprs.fi` of *CPU average temperature*, *CPU average load*, *Memory consumption*, *Storage consumption*, and *GPS fix detected* from my WPSD node.
 
 <div style="text-align: center;">
 
-_CPU average temperature_
+*CPU average temperature*
 ![Temp](misc/img/aprs.fi-telemetry-a-9M2FZY.png)
-_CPU average load_
+*CPU average load*
 ![Load](misc/img/aprs.fi-telemetry-b-9M2FZY.png)
-_Memory consumption_
+*Memory consumption*
 ![RAM](misc/img/aprs.fi-telemetry-c-9M2FZY.png)
-_Storage consumption_
+*Storage consumption*
 ![ROM](misc/img/aprs.fi-telemetry-d-9M2FZY.png)
-_GPS fix detected_
+*GPS fix detected*
 ![GPS](misc/img/aprs.fi-telemetry-e-9M2FZY.png)
 
 </div>
