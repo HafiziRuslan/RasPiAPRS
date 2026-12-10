@@ -1652,8 +1652,7 @@ class NotificationLogger:
 						self.apprise_api.add(custom_url)
 						removed_urls.append(default_url)
 						added_urls.append(custom_url)
-			body = '\n\n' if title else ''
-			body += f'{message}\n\n<code>{self.cfg.app_name}</code>'
+			body = f'{message}\n\n<code>{self.cfg.app_name}</code>'
 			loop = asyncio.get_running_loop()
 			await loop.run_in_executor(None, lambda: self.apprise_api.notify(body=body, title=title, body_format=self.apprise.NotifyFormat.HTML))
 			self.logger.info('Notification sent via Apprise.')
