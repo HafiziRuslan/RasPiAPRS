@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-10T21:37:13+08:00)
+## [beta17] - (2026-12-10T21:50:05+08:00)
 
-- 24 commit(s) contributed to the release.
+- 25 commit(s) contributed to the release.
 - 24 day(s) passed between releases.
 
 ### 🚀 Features in beta17
@@ -29,6 +29,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🚜 Refactor in beta17
 
+- [ee4964b](https://github.com/HafiziRuslan/RasPiAPRS/commit/ee4964bb26f56da4835e1855bce9933cc0f1ffbb) refactor(notification): simplify apprise notification body formatting *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T21:50:05+08:00*
 - [9c8d916](https://github.com/HafiziRuslan/RasPiAPRS/commit/9c8d9161fbbeaad8e97abe700e51da49c5254ad0) refactor(apprise): migrate notifications to apprise_api *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T21:37:13+08:00*
 - [ed13678](https://github.com/HafiziRuslan/RasPiAPRS/commit/ed13678447d7de47ecab30e6b2489f837d284878) refactor(notification): add Apprise dependency *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T20:46:14+08:00*
 - [dcdf640](https://github.com/HafiziRuslan/RasPiAPRS/commit/dcdf640902f37257a7b9b8b43d54a8c88f650272) refactor(config): add case-insensitive dict for config *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-05T17:20:43+08:00*
@@ -1711,4 +1712,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-10T21:38:27.833388096+08:00
+generated using git-cliff on 2026-12-10T21:51:22.931779670+08:00
