@@ -1608,7 +1608,6 @@ class NotificationLogger:
 		self.logger = logging.getLogger('RasPiAPRS.NotificationLogger')
 		import apprise
 
-		self.apprise = apprise
 		self.apprise_api = apprise.Apprise()
 		self.notif_enabled = False
 
@@ -1637,7 +1636,9 @@ class NotificationLogger:
 		return url
 
 	async def log(self, message: str, title: str | None = None, tid: int | None = None):
-		"""Send log message to Apprise services."""
+		"""Log message to Apprise services."""
+		from apprise import NotifyFormat
+
 		if not self.notif_enabled:
 			return
 		removed_urls = []
@@ -1654,7 +1655,7 @@ class NotificationLogger:
 						added_urls.append(custom_url)
 			body = f'{message}\n\n<code>{self.cfg.app_name}</code>'
 			loop = asyncio.get_running_loop()
-			await loop.run_in_executor(None, lambda: self.apprise_api.notify(body=body, title=title, body_format=self.apprise.NotifyFormat.HTML))
+			await loop.run_in_executor(None, lambda: self.apprise_api.notify(body=body, title=title, body_format=NotifyFormat.HTML))
 			self.logger.info('Notification sent via Apprise.')
 		except Exception as e:
 			self.logger.error('Failed to send notification via Apprise: %s', e)
