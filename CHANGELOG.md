@@ -2,10 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta17] - (2026-12-10T22:00:27+08:00)
+## [beta17] - (2026-12-16T13:32:34+08:00)
 
-- 26 commit(s) contributed to the release.
-- 24 day(s) passed between releases.
+- 27 commit(s) contributed to the release.
+- 30 day(s) passed between releases.
 
 ### 🚀 Features in beta17
 
@@ -29,6 +29,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🚜 Refactor in beta17
 
+- [7fc1b89](https://github.com/HafiziRuslan/RasPiAPRS/commit/7fc1b892b9af4bde552d36c888debe7b2ede4792) refactor(notification): simplify apprise import usage *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-16T13:32:34+08:00*
 - [57bc5fc](https://github.com/HafiziRuslan/RasPiAPRS/commit/57bc5fc673f4737a19d674b2dc9a71bd781462d2) refactor(main): move send_header after reload *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T22:00:27+08:00*
 - [ee4964b](https://github.com/HafiziRuslan/RasPiAPRS/commit/ee4964bb26f56da4835e1855bce9933cc0f1ffbb) refactor(notification): simplify apprise notification body formatting *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T21:50:05+08:00*
 - [9c8d916](https://github.com/HafiziRuslan/RasPiAPRS/commit/9c8d9161fbbeaad8e97abe700e51da49c5254ad0) refactor(apprise): migrate notifications to apprise_api *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T21:37:13+08:00*
@@ -1713,4 +1714,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff on 2026-12-10T22:01:41.194600258+08:00
+generated using git-cliff on 2026-12-16T13:34:15.523113657+08:00
