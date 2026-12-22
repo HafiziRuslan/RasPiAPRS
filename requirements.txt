@@ -34,13 +34,13 @@ gpsdclient==1.4.0
     # via raspiaprs
 humanize==4.17.0
     # via raspiaprs
-idna==3.21
+idna==3.22
     # via
     #   requests
     #   yarl
 markdown==3.11.4
     # via apprise
-multidict==7.2.1
+multidict==7.3.0
     # via
     #   aiohttp
     #   yarl
@@ -58,7 +58,7 @@ python-dateutil==4.0.0
     # via raspiaprs
 python-dotenv==1.2.4
     # via raspiaprs
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via apprise
 requests==2.34.2
     # via
@@ -70,7 +70,7 @@ tzdata==2026.6
     # via
     #   apprise
     #   python-dateutil
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   apprise
     #   requests
